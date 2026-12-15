@@ -1,209 +1,889 @@
+
 {% load static %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#2D4052">
+
     <title>NexaTech Solutions Ltd | Expert ICT & Training</title>
+
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
-    
+
     <style>
-        .mega-menu { visibility: hidden; opacity: 0; transform: translateY(10px); transition: all 0.3s ease; }
-        .group:hover .mega-menu { visibility: visible; opacity: 1; transform: translateY(0); }
-        body { display: flex; flex-direction: column; min-height: 100vh; scroll-behavior: smooth; }
-        main { flex-grow: 1; }
-        
-        #mobile-menu { transition: max-height 0.4s ease-in-out; max-height: 0; overflow: hidden; }
-        #mobile-menu.menu-open { max-height: 100vh; }
-        
+        :root {
+            --blue: #249BC3;
+            --orange: #F58261;
+            --navy: #2D4052;
+            --light: #F4F6F8;
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            scroll-behavior: smooth;
+            background: var(--light);
+            color: #334155;
+        }
+
+        main {
+            flex-grow: 1;
+        }
+
+        :target {
+            scroll-margin-top: 100px;
+        }
+
+        /* BRAND COLOURS */
+
+        .bg-brand-blue { background: var(--blue) !important; }
+        .bg-brand-orange { background: var(--orange) !important; }
+        .bg-brand-navy { background: var(--navy) !important; }
+
+        .text-brand-blue { color: var(--blue) !important; }
+        .text-brand-orange { color: var(--orange) !important; }
+
+        .btn-brand {
+            background: var(--orange);
+            color: white;
+            padding: 13px 30px;
+            border-radius: 5px;
+            font-weight: 800;
+            display: inline-block;
+            transition: .3s;
+        }
+
+        .btn-brand:hover {
+            background: #e66c4b;
+            transform: translateY(-3px);
+            color: white;
+        }
+
+        /* NAVIGATION */
+
+        .mega-menu {
+            visibility: hidden;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all .3s ease;
+        }
+
+        .group:hover .mega-menu,
+        .group:focus-within .mega-menu {
+            visibility: visible;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        #mobile-menu {
+            transition: max-height .4s ease-in-out;
+            max-height: 0;
+            overflow: hidden;
+        }
+
+        #mobile-menu.menu-open {
+            max-height: 100vh;
+        }
+
+        /* HERO SECTION */
+
+        .hero-section {
+            position: relative;
+            min-height: 480px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--navy);
+        }
+
+        .hero-background {
+            position: absolute;
+            inset: 0;
+            background-size: cover;
+            background-position: center;
+            opacity: 0;
+            transform: scale(1.06);
+            transition: opacity 1.5s ease, transform 7s ease;
+        }
+
+        .hero-background.active {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                90deg,
+                rgba(32, 48, 62, .94),
+                rgba(45, 64, 82, .78),
+                rgba(32, 48, 62, .75)
+            );
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            color: white;
+            text-align: center;
+            max-width: 1000px;
+            padding: 90px 20px;
+            animation: heroFade 1s ease;
+        }
+
+        .hero-content h1 {
+            font-size: clamp(2rem, 5vw, 3.7rem);
+            font-weight: 900;
+            line-height: 1.2;
+            text-transform: uppercase;
+            letter-spacing: -1px;
+        }
+
+        .hero-content h1 span {
+            color: var(--orange);
+        }
+
+        .hero-content p {
+            line-height: 1.8;
+        }
+
+        .hero-secondary {
+            display: inline-block;
+            border: 2px solid white;
+            color: white;
+            padding: 11px 28px;
+            border-radius: 5px;
+            font-weight: 800;
+            transition: .3s;
+        }
+
+        .hero-secondary:hover {
+            background: white;
+            color: var(--navy);
+        }
+
+        .hero-indicators {
+            position: absolute;
+            bottom: 25px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+            z-index: 3;
+        }
+
+        .hero-indicators button {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255,255,255,.6);
+            transition: .3s;
+        }
+
+        .hero-indicators button.active {
+            background: var(--orange);
+            transform: scale(1.25);
+        }
+
+        @keyframes heroFade {
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* SERVICES SECTION */
+
+        .service-icon {
+            width: 85px;
+            height: 85px;
+            background: var(--blue);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 35px;
+            margin: auto;
+            transition: .3s;
+        }
+
+        .service-icon:hover {
+            background: var(--orange);
+            transform: translateY(-7px);
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: var(--navy);
+        }
+
+        footer a,
+        footer button {
+            transition: color .3s;
+        }
+
+        footer a:hover,
+        footer button:hover {
+            color: var(--orange);
+        }
+
         @media (max-width: 640px) {
             .brand-text { font-size: 1.25rem; }
             .brand-subtext { font-size: 7px; }
+            .hero-section { min-height: 430px; }
+            .hero-content { padding: 65px 20px; }
+            .mega-menu { display: none; }
         }
-        :target { scroll-margin-top: 100px; }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                scroll-behavior: auto !important;
+                animation-duration: .01ms !important;
+                transition-duration: .01ms !important;
+            }
+        }
     </style>
 </head>
+
 <body class="bg-slate-50 text-slate-900">
 
-    <div class="bg-slate-900 text-white text-[11px] py-2 hidden md:block border-b border-slate-800">
+    <!-- TOP CONTACT BAR -->
+
+    <div class="bg-brand-navy text-white text-[11px] py-2 hidden md:block border-b border-slate-700">
         <div class="container mx-auto flex justify-between px-6">
+
             <div class="flex space-x-6">
-                <span><i class="fas fa-envelope mr-2 text-blue-500"></i> info@nexatech.com.ng</span>
-                <span><i class="fas fa-phone-alt mr-2 text-blue-500"></i> +234 800 NEXATECH</span>
+                <span>
+                    <i class="fas fa-envelope mr-2 text-brand-orange"></i>
+                    info@nexatech.com.ng
+                </span>
+
+                <span>
+                    <i class="fas fa-phone-alt mr-2 text-brand-orange"></i>
+                    +234 800 NEXATECH
+                </span>
             </div>
+
             <div class="flex space-x-6 items-center">
-                <a href="{% url 'course_list' %}" class="hover:text-blue-400 transition"><i class="fas fa-user-shield mr-1"></i> Admin Portal</a>
+                <a href="{% url 'course_list' %}" class="hover:text-orange-400 transition">
+                    <i class="fas fa-user-shield mr-1"></i> Admin Portal
+                </a>
+
                 <span class="text-slate-600">|</span>
-                <a href="{% url 'course_list' %}" class="bg-blue-600 px-3 py-1 rounded font-bold hover:bg-blue-700 transition">Register Now</a>
+
+                <a href="{% url 'course_list' %}" class="bg-brand-blue px-3 py-1 rounded font-bold hover:bg-slate-700 transition">
+                    Register Now
+                </a>
             </div>
         </div>
     </div>
 
+    <!-- NAVIGATION -->
+
     <nav class="bg-white shadow-xl sticky top-0 z-50 border-b border-slate-100">
+
         <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+
+            <!-- LOGO -->
+
             <a href="{% url 'home' %}" class="flex items-center group">
-                <img src="{% static 'core/image/logos.jpg' %}" alt="NexaTech Logo" class="h-10 md:h-12 w-auto rounded shadow-sm group-hover:scale-105 transition transform">
+                <img src="{% static 'core/image/logos.jpg' %}"
+                     alt="NexaTech Logo"
+                     class="h-10 md:h-12 w-auto rounded shadow-sm group-hover:scale-105 transition transform">
+
                 <div class="ml-3">
-                    <span class="brand-text text-2xl font-black tracking-tighter text-slate-900 block leading-none">NEXATECH</span>
-                    <span class="brand-subtext text-[10px] font-bold text-blue-600 tracking-[0.2em] uppercase">Solutions Ltd</span>
+                    <span class="brand-text text-2xl font-black tracking-tighter text-slate-900 block leading-none">
+                        NEXATECH
+                    </span>
+                    <span class="brand-subtext text-[10px] font-bold text-brand-blue tracking-[0.2em] uppercase">
+                        Solutions Ltd
+                    </span>
                 </div>
             </a>
 
+            <!-- DESKTOP NAVIGATION -->
+
             <div class="hidden lg:flex space-x-8 items-center font-semibold text-sm">
-                <a href="{% url 'home' %}" class="text-slate-600 hover:text-blue-600 transition">Home</a>
-                
+
+                <a href="{% url 'home' %}" class="text-slate-600 hover:text-brand-blue transition">
+                    Home
+                </a>
+
+                <!-- SOLUTIONS MEGA MENU -->
+
                 <div class="relative group py-4">
-                    <button class="flex items-center text-slate-600 hover:text-blue-600 focus:outline-none">
+
+                    <button class="flex items-center text-slate-600 hover:text-brand-blue focus:outline-none">
                         Solutions <i class="fas fa-chevron-down ml-2 text-[10px]"></i>
                     </button>
+
                     <div class="mega-menu absolute -left-48 mt-4 w-[750px] bg-white border border-slate-100 shadow-2xl rounded-2xl p-8 grid grid-cols-3 gap-8">
+
                         <div>
-                            <h4 class="text-blue-600 text-[11px] font-black uppercase mb-4 tracking-widest">Engineering</h4>
+                            <h4 class="text-brand-blue text-[11px] font-black uppercase mb-4 tracking-widest">
+                                Engineering
+                            </h4>
+
                             <ul class="space-y-4">
-                                <li><a href="{% url 'projects' %}#web-development" class="group flex items-start">
-                                    <i class="fas fa-code mt-1 mr-3 text-slate-400 group-hover:text-blue-500"></i> 
-                                    <div><p class="text-slate-800">Web Development</p></div>
-                                </a></li>
-                                <li><a href="{% url 'projects' %}#web-development" class="group flex items-start">
-                                    <i class="fas fa-laptop-code mt-1 mr-3 text-slate-400 group-hover:text-blue-500"></i> 
-                                    <div><p class="text-slate-800">Software Engineering</p></div>
-                                </a></li>
+                                <li>
+                                    <a href="{% url 'projects' %}#web-development" class="flex items-start">
+                                        <i class="fas fa-code mt-1 mr-3 text-slate-400"></i>
+                                        <p class="text-slate-800">Web Development</p>
+                                    </a>
+                                </li>
+
+                                <li>
+                                    <a href="{% url 'projects' %}#web-development" class="flex items-start">
+                                        <i class="fas fa-laptop-code mt-1 mr-3 text-slate-400"></i>
+                                        <p class="text-slate-800">Software Engineering</p>
+                                    </a>
+                                </li>
                             </ul>
                         </div>
+
                         <div>
-                            <h4 class="text-blue-600 text-[11px] font-black uppercase mb-4 tracking-widest">Data Services</h4>
+                            <h4 class="text-brand-blue text-[11px] font-black uppercase mb-4 tracking-widest">
+                                Data Services
+                            </h4>
+
                             <ul class="space-y-4">
-                                <li><a href="{% url 'projects' %}#database-management" class="group flex items-start">
-                                    <i class="fas fa-database mt-1 mr-3 text-slate-400 group-hover:text-blue-500"></i> 
-                                    <div><p class="text-slate-800">Database Mgmt</p></div>
-                                </a></li>
-                                <li><a href="{% url 'projects' %}#ict-services" class="group flex items-start">
-                                    <i class="fas fa-id-card mt-1 mr-3 text-slate-400 group-hover:text-blue-500"></i> 
-                                    <div><p class="text-slate-800">Online Registrations</p></div>
-                                </a></li>
+                                <li>
+                                    <a href="{% url 'projects' %}#database-management" class="flex items-start">
+                                        <i class="fas fa-database mt-1 mr-3 text-slate-400"></i>
+                                        <p class="text-slate-800">Database Management</p>
+                                    </a>
+                                </li>
+
+                                <li>
+                                    <a href="{% url 'projects' %}#ict-services" class="flex items-start">
+                                        <i class="fas fa-id-card mt-1 mr-3 text-slate-400"></i>
+                                        <p class="text-slate-800">Online Registrations</p>
+                                    </a>
+                                </li>
                             </ul>
                         </div>
+
                         <div class="bg-slate-50 p-5 rounded-xl border border-slate-100">
-                            <h4 class="text-slate-900 text-[11px] font-black uppercase mb-2 tracking-widest">ICT Academy</h4>
-                            <a href="{% url 'course_list' %}" class="block text-center bg-blue-600 text-white py-2 rounded-lg text-[10px] font-bold uppercase hover:bg-slate-900 transition">View Courses</a>
+                            <h4 class="text-slate-900 text-[11px] font-black uppercase mb-2 tracking-widest">
+                                ICT Academy
+                            </h4>
+
+                            <p class="text-xs text-slate-500 mb-4">
+                                Learn practical technology skills and advance your career.
+                            </p>
+
+                            <a href="{% url 'course_list' %}"
+                               class="block text-center bg-brand-blue text-white py-2 rounded-lg text-[10px] font-bold uppercase hover:bg-slate-900 transition">
+                                View Courses
+                            </a>
                         </div>
+
                     </div>
                 </div>
 
-                <a href="{% url 'projects' %}" class="text-slate-600 hover:text-blue-600 transition">Projects</a>
-                <a href="{% url 'portfolio' %}" class="text-slate-600 hover:text-blue-600 transition font-bold">Portfolio</a>
-                
-                <a href="{% url 'course_list' %}" class="flex items-center bg-blue-600 text-white px-5 py-2.5 rounded-full hover:bg-slate-900 transition shadow-lg shadow-blue-100">
+                <a href="{% url 'projects' %}" class="text-slate-600 hover:text-brand-blue transition">
+                    Projects
+                </a>
+
+                <a href="{% url 'portfolio' %}" class="text-slate-600 hover:text-brand-blue transition font-bold">
+                    Portfolio
+                </a>
+
+                <a href="{% url 'course_list' %}"
+                   class="flex items-center bg-brand-blue text-white px-5 py-2.5 rounded-full hover:bg-brand-navy transition shadow-lg">
                     <i class="fas fa-graduation-cap mr-2"></i> ICT Academy
                 </a>
+
             </div>
 
-            <button id="menu-toggle" class="lg:hidden text-2xl text-slate-900 focus:outline-none">
+            <!-- MOBILE MENU BUTTON -->
+
+            <button id="menu-toggle"
+                    class="lg:hidden text-2xl text-slate-900 focus:outline-none"
+                    aria-label="Toggle navigation"
+                    aria-expanded="false">
                 <i class="fas fa-bars"></i>
             </button>
+
         </div>
+
+        <!-- MOBILE MENU -->
 
         <div id="mobile-menu" class="lg:hidden bg-white border-t border-slate-50 px-6">
             <div class="flex flex-col space-y-4 py-8 font-bold text-slate-700">
+
                 <a href="{% url 'home' %}">Home</a>
                 <a href="{% url 'projects' %}">Projects</a>
                 <a href="{% url 'portfolio' %}">Portfolio</a>
-                <a href="{% url 'course_list' %}" class="bg-blue-600 text-white text-center py-4 rounded-xl shadow-lg">ICT Academy</a>
+
+                <a href="{% url 'course_list' %}"
+                   class="bg-brand-blue text-white text-center py-4 rounded-xl shadow-lg">
+                    ICT Academy
+                </a>
+
             </div>
         </div>
+
     </nav>
 
+    <!-- MAIN CONTENT -->
+
     <main>
+
+        {% if request.resolver_match.url_name == 'home' %}
+
+        <!-- AUTOMATIC ONLINE BACKGROUND IMAGE SLIDER -->
+
+        <section class="hero-section">
+
+            <!-- IMAGE 1: TECHNOLOGY -->
+
+            <div class="hero-background active"
+                 style="background-image: url('https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1920&q=85');">
+            </div>
+
+            <!-- IMAGE 2: DIGITAL NETWORK -->
+
+            <div class="hero-background"
+                 style="background-image: url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1920&q=85');">
+            </div>
+
+            <!-- IMAGE 3: SOFTWARE DEVELOPMENT -->
+
+            <div class="hero-background"
+                 style="background-image: url('https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1920&q=85');">
+            </div>
+
+            <!-- IMAGE OVERLAY -->
+
+            <div class="hero-overlay"></div>
+
+            <!-- HERO CONTENT -->
+
+            <div class="hero-content">
+
+                <p class="text-brand-orange font-bold uppercase tracking-widest mb-5">
+                    Welcome to NexaTech Solutions Ltd
+                </p>
+
+                <h1>
+                    Good Technology
+                    <span>Drives Good Business</span>
+                </h1>
+
+                <p class="mt-6 text-slate-200 text-sm md:text-lg max-w-3xl mx-auto">
+                    Empowering individuals, businesses and organisations
+                    through innovative software development, ICT solutions,
+                    digital services and professional technology training.
+                </p>
+
+                <div class="flex flex-wrap justify-center gap-4 mt-9">
+
+                    <a href="{% url 'projects' %}" class="btn-brand">
+                        EXPLORE OUR SERVICES
+                        <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+
+                    <a href="{% url 'course_list' %}" class="hero-secondary">
+                        <i class="fas fa-graduation-cap mr-2"></i>
+                        ICT ACADEMY
+                    </a>
+
+                </div>
+
+            </div>
+
+            <!-- SLIDER INDICATORS -->
+
+            <div class="hero-indicators">
+                <button class="active" data-slide="0" aria-label="Slide 1"></button>
+                <button data-slide="1" aria-label="Slide 2"></button>
+                <button data-slide="2" aria-label="Slide 3"></button>
+            </div>
+
+        </section>
+
+        {% endif %}
+
+        <!-- YOUR OTHER PAGE CONTENT -->
+
         {% block content %}{% endblock %}
+
     </main>
 
-    <footer class="bg-slate-900 text-slate-400 pt-24 pb-12 mt-20">
-        <div class="container mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-16 border-b border-slate-800 pb-16">
+    <!-- FOOTER -->
+
+    <footer class="bg-brand-navy text-slate-400 pt-24 pb-12 mt-20">
+
+        <div class="container mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-16 border-b border-slate-700 pb-16">
+
+            <!-- COMPANY INFORMATION -->
+
             <div class="col-span-1">
-                <h3 class="text-white text-2xl font-black mb-6 tracking-tighter">NEXATECH<span class="text-blue-500">.</span></h3>
-                <p class="text-sm leading-relaxed mb-8">World-class ICT infrastructure and software engineering for modern enterprises.</p>
-                
+
+                <h3 class="text-white text-2xl font-black mb-6 tracking-tighter">
+                    NEXATECH<span class="text-brand-orange">.</span>
+                </h3>
+
+                <p class="text-sm leading-relaxed mb-8">
+                    World-class ICT infrastructure, software engineering,
+                    digital solutions and professional technology training
+                    for modern enterprises.
+                </p>
+
+                <!-- SOCIAL MEDIA -->
+
                 <div class="grid grid-cols-4 gap-3 w-max">
-                    <a href="https://www.facebook.com/bmoses105" target="_blank" class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center text-slate-400 hover:bg-blue-600 hover:text-white transition"><i class="fab fa-facebook-f"></i></a>
-                    <a href="https://twitter.com/BmosTeleco73654" target="_blank" class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center text-slate-400 hover:bg-sky-500 hover:text-white transition"><i class="fab fa-twitter"></i></a>
-                    <a href="https://www.instagram.com/bmoses105" target="_blank" class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center text-slate-400 hover:bg-pink-600 hover:text-white transition"><i class="fab fa-instagram"></i></a>
-                    <a href="https://www.linkedin.com/in/Bmoses105" target="_blank" class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center text-slate-400 hover:bg-blue-700 hover:text-white transition"><i class="fab fa-linkedin-in"></i></a>
-                    <a href="https://www.youtube.com/" target="_blank" class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center text-slate-400 hover:bg-red-600 hover:text-white transition"><i class="fab fa-youtube"></i></a>
-                    <a href="https://wa.me/2347067167466" target="_blank" class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center text-slate-400 hover:bg-green-500 hover:text-white transition"><i class="fab fa-whatsapp"></i></a>
-                    <a href="https://github.com/Bmoses105" target="_blank" class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center text-slate-400 hover:bg-slate-700 hover:text-white transition"><i class="fab fa-github"></i></a>
-                    <a href="https://t.me/Bmo2054" target="_blank" class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center text-slate-400 hover:bg-blue-400 hover:text-white transition"><i class="fab fa-telegram-plane"></i></a>
+
+                    <a href="https://www.facebook.com/bmoses105" target="_blank" rel="noopener noreferrer"
+                       class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-blue-600 hover:text-white transition">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+
+                    <a href="https://twitter.com/BmosTeleco73654" target="_blank" rel="noopener noreferrer"
+                       class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-sky-500 hover:text-white transition">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+
+                    <a href="https://www.instagram.com/bmoses105" target="_blank" rel="noopener noreferrer"
+                       class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-pink-600 hover:text-white transition">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+
+                    <a href="https://www.linkedin.com/in/Bmoses105" target="_blank" rel="noopener noreferrer"
+                       class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-blue-700 hover:text-white transition">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+
+                    <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer"
+                       class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-red-600 hover:text-white transition">
+                        <i class="fab fa-youtube"></i>
+                    </a>
+
+                    <a href="https://wa.me/2347067167466" target="_blank" rel="noopener noreferrer"
+                       class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-green-500 hover:text-white transition">
+                        <i class="fab fa-whatsapp"></i>
+                    </a>
+
+                    <a href="https://github.com/Bmoses105" target="_blank" rel="noopener noreferrer"
+                       class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-slate-700 hover:text-white transition">
+                        <i class="fab fa-github"></i>
+                    </a>
+
+                    <a href="https://t.me/Bmo2054" target="_blank" rel="noopener noreferrer"
+                       class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-blue-400 hover:text-white transition">
+                        <i class="fab fa-telegram-plane"></i>
+                    </a>
+
                 </div>
+
             </div>
 
+            <!-- SOLUTIONS -->
+
             <div>
-                <h4 class="text-white font-bold mb-8 text-sm uppercase tracking-widest">Solutions</h4>
+
+                <h4 class="text-white font-bold mb-8 text-sm uppercase tracking-widest">
+                    Solutions
+                </h4>
+
                 <ul class="text-sm space-y-4 font-medium">
-                    <li><a href="{% url 'projects' %}#web-development" class="hover:text-blue-500">Web Development</a></li>
-                    <li><a href="{% url 'projects' %}#database-management" class="hover:text-blue-500">Database Security</a></li>
-                    <li><a href="{% url 'projects' %}#web-development" class="hover:text-blue-500">Software Engineering</a></li>
-                    <li><a href="{% url 'projects' %}#ict-services" class="hover:text-blue-500">Online Registrations</a></li>
+
+                    <li>
+                        <a href="{% url 'projects' %}#web-development">Web Development</a>
+                    </li>
+
+                    <li>
+                        <a href="{% url 'projects' %}#database-management">Database Security</a>
+                    </li>
+
+                    <li>
+                        <a href="{% url 'projects' %}#web-development">Software Engineering</a>
+                    </li>
+
+                    <li>
+                        <a href="{% url 'projects' %}#ict-services">Online Registrations</a>
+                    </li>
+
                 </ul>
+
             </div>
 
+            <!-- ICT ACADEMY -->
+
             <div>
-                <h4 class="text-white font-bold mb-8 text-sm uppercase tracking-widest">ICT Academy</h4>
+
+                <h4 class="text-white font-bold mb-8 text-sm uppercase tracking-widest">
+                    ICT Academy
+                </h4>
+
                 <ul class="text-sm space-y-4 font-medium">
-                    <li><a href="{% url 'course_list' %}" class="hover:text-white">Course Catalog</a></li>
-                    <li><a href="{% url 'course_list' %}" class="hover:text-white">Student Portal</a></li>
-                    <li><a href="{% url 'contact' %}" class="hover:text-white">Contact Us</a></li>
+
+                    <li>
+                        <a href="{% url 'course_list' %}">Course Catalog</a>
+                    </li>
+
+                    <li>
+                        <a href="{% url 'course_list' %}">Student Portal</a>
+                    </li>
+
+                    <li>
+                        <a href="{% url 'contact' %}">Contact Us</a>
+                    </li>
+
                 </ul>
+
             </div>
 
+            <!-- OFFICE -->
+
             <div>
-                <h4 class="text-white font-bold mb-8 text-sm uppercase tracking-widest">Our Office</h4>
+
+                <h4 class="text-white font-bold mb-8 text-sm uppercase tracking-widest">
+                    Our Office
+                </h4>
+
                 <ul class="text-sm space-y-5 font-medium">
-                    <li class="flex items-start"><i class="fas fa-map-marker-alt mt-1 mr-4 text-blue-500"></i> <span>Main Corporate Hub,<br>Abuja, Nigeria</span></li>
-                    <li class="flex items-center"><i class="fas fa-clock mr-4 text-blue-500"></i> Mon - Fri, 08:00 - 17:00</li>
+
+                    <li class="flex items-start">
+                        <i class="fas fa-map-marker-alt mt-1 mr-4 text-brand-orange"></i>
+                        <span>Main Corporate Hub,<br>Abuja, Nigeria</span>
+                    </li>
+
+                    <li class="flex items-center">
+                        <i class="fas fa-clock mr-4 text-brand-orange"></i>
+                        Mon - Fri, 08:00 - 17:00
+                    </li>
+
                 </ul>
+
             </div>
+
         </div>
+
+        <!-- COPYRIGHT -->
 
         <div class="container mx-auto px-6 pt-10 flex flex-col md:flex-row justify-between items-center text-[11px] font-medium tracking-wide">
-            <p>&copy; 2026 NEXATECH SOLUTIONS LTD.</p>
+
+            <p>
+                &copy; {% now "Y" %} NEXATECH SOLUTIONS LTD. ALL RIGHTS RESERVED.
+            </p>
+
             <div class="flex space-x-8 mt-6 md:mt-0 uppercase">
-                <button onclick="toggleModal('privacy-modal')">Privacy Policy</button>
+
+                <button onclick="toggleModal('privacy-modal')">
+                    Privacy Policy
+                </button>
+
                 <a href="{% url 'terms' %}">Terms</a>
+
                 <a href="{% url 'contact' %}">Contact</a>
+
             </div>
+
         </div>
+
     </footer>
 
-    <div id="privacy-modal" class="fixed inset-0 z-[100] hidden bg-slate-900/90 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-white w-full max-w-4xl max-h-[85vh] overflow-y-auto rounded-[2.5rem] p-12 relative shadow-2xl">
-            <button onclick="toggleModal('privacy-modal')" class="absolute top-8 right-8 text-slate-400 hover:text-slate-900 transition">
+    <!-- PRIVACY POLICY MODAL -->
+
+    <div id="privacy-modal"
+         class="fixed inset-0 z-[100] hidden bg-slate-900/90 backdrop-blur-sm flex items-center justify-center p-4">
+
+        <div class="bg-white w-full max-w-4xl max-h-[85vh] overflow-y-auto rounded-2xl md:rounded-[2.5rem] p-6 md:p-12 relative shadow-2xl">
+
+            <button onclick="toggleModal('privacy-modal')"
+                    class="absolute top-6 right-6 text-slate-400 hover:text-slate-900 transition">
                 <i class="fas fa-times text-2xl"></i>
             </button>
-            <h2 class="text-3xl font-black text-slate-900 mb-6">Privacy Policy</h2>
+
+            <h2 class="text-3xl font-black text-slate-900 mb-6">
+                Privacy Policy
+            </h2>
+
             <div class="prose prose-slate max-w-none text-slate-600">
-                <p>NexaTech Solutions Ltd ensures your professional data is safe...</p>
+
+                <p>
+                    NexaTech Solutions Ltd respects the privacy of its website
+                    visitors, students and customers. Personal information
+                    submitted through our website is handled responsibly.
+                </p>
+
+                <p class="mt-4">
+                    Information submitted is used for communication,
+                    course registration, service delivery and related
+                    business activities. We take reasonable measures
+                    to protect personal information.
+                </p>
+
+                <p class="mt-4">
+                    For questions about our privacy practices,
+                    please contact NexaTech Solutions Ltd.
+                </p>
+
             </div>
+
         </div>
+
     </div>
 
+    <!-- JAVASCRIPT -->
+
     <script>
-        const menuBtn = document.getElementById('menu-toggle');
-        const mobileMenu = document.getElementById('mobile-menu');
-        menuBtn.addEventListener('click', () => {
-            mobileMenu.classList.toggle('menu-open');
-            const icon = menuBtn.querySelector('i');
-            icon.classList.toggle('fa-bars');
-            icon.classList.toggle('fa-times');
+
+        document.addEventListener('DOMContentLoaded', function () {
+
+            /* MOBILE NAVIGATION */
+
+            const menuBtn = document.getElementById('menu-toggle');
+            const mobileMenu = document.getElementById('mobile-menu');
+
+            if (menuBtn && mobileMenu) {
+
+                menuBtn.addEventListener('click', function () {
+
+                    mobileMenu.classList.toggle('menu-open');
+
+                    const icon = menuBtn.querySelector('i');
+
+                    icon.classList.toggle('fa-bars');
+                    icon.classList.toggle('fa-times');
+
+                    menuBtn.setAttribute(
+                        'aria-expanded',
+                        mobileMenu.classList.contains('menu-open')
+                    );
+
+                });
+
+                mobileMenu.querySelectorAll('a').forEach(function(link) {
+                    link.addEventListener('click', function() {
+                        mobileMenu.classList.remove('menu-open');
+                        menuBtn.setAttribute('aria-expanded', 'false');
+
+                        const icon = menuBtn.querySelector('i');
+                        icon.classList.remove('fa-times');
+                        icon.classList.add('fa-bars');
+                    });
+                });
+
+            }
+
+            /* AUTOMATIC HERO IMAGE SLIDER */
+
+            const slides = document.querySelectorAll('.hero-background');
+            const indicators = document.querySelectorAll('.hero-indicators button');
+
+            if (slides.length > 0) {
+
+                let currentSlide = 0;
+                let sliderTimer;
+
+                function showSlide(index) {
+
+                    slides.forEach(function(slide) {
+                        slide.classList.remove('active');
+                    });
+
+                    indicators.forEach(function(indicator) {
+                        indicator.classList.remove('active');
+                    });
+
+                    slides[index].classList.add('active');
+
+                    if (indicators[index]) {
+                        indicators[index].classList.add('active');
+                    }
+
+                    currentSlide = index;
+
+                }
+
+                function nextSlide() {
+
+                    const next = (currentSlide + 1) % slides.length;
+                    showSlide(next);
+
+                }
+
+                function startSlider() {
+
+                    clearInterval(sliderTimer);
+                    sliderTimer = setInterval(nextSlide, 5000);
+
+                }
+
+                indicators.forEach(function(indicator, index) {
+
+                    indicator.addEventListener('click', function() {
+                        showSlide(index);
+                        startSlider();
+                    });
+
+                });
+
+                startSlider();
+
+            }
+
         });
+
+
+        /* PRIVACY POLICY MODAL */
+
         function toggleModal(id) {
+
             const modal = document.getElementById(id);
+
+            if (!modal) return;
+
             modal.classList.toggle('hidden');
             document.body.classList.toggle('overflow-hidden');
+
         }
-        window.onclick = function(event) {
-            if (event.target.id == 'privacy-modal') toggleModal('privacy-modal');
-        }
+
+
+        /* CLOSE MODAL ON BACKGROUND CLICK */
+
+        window.addEventListener('click', function(event) {
+
+            if (event.target.id === 'privacy-modal') {
+                toggleModal('privacy-modal');
+            }
+
+        });
+
+
+        /* CLOSE MODAL WITH ESCAPE */
+
+        document.addEventListener('keydown', function(event) {
+
+            if (event.key === 'Escape') {
+
+                const modal = document.getElementById('privacy-modal');
+
+                if (modal && !modal.classList.contains('hidden')) {
+                    toggleModal('privacy-modal');
+                }
+
+            }
+
+        });
+
     </script>
+
 </body>
 </html>

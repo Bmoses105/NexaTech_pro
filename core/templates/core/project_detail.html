@@ -1,118 +1,549 @@
+
 {% extends 'core/base.html' %}
 {% load static %}
 
 {% block content %}
-<div class="bg-slate-50 border-b border-slate-200">
-    <div class="container mx-auto px-6 py-12">
-        <nav class="flex mb-8 text-sm font-medium" aria-label="Breadcrumb">
-            <ol class="flex items-center space-x-2">
-                <li><a href="{% url 'portfolio' %}" class="text-slate-500 hover:text-blue-600 transition">Portfolio</a></li>
-                <li class="text-slate-400"><i class="fas fa-chevron-right text-[10px]"></i></li>
-                <li class="text-blue-600 font-bold">{{ project.title }}</li>
-            </ol>
+
+<style>
+    :root {
+        --nx-dark: #2C3E50;
+        --nx-blue: #2196C4;
+        --nx-orange: #F58B68;
+        --nx-light: #F4F6F8;
+        --nx-white: #FFFFFF;
+    }
+
+    .nx-hero {
+        background:
+            linear-gradient(90deg, rgba(31,45,58,.96), rgba(44,62,80,.78)),
+            url('https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=2000&q=85');
+        background-size: cover;
+        background-position: center;
+        position: relative;
+    }
+
+    .nx-blue { color: var(--nx-blue); }
+    .nx-orange { color: var(--nx-orange); }
+    .nx-bg-blue { background: var(--nx-blue); }
+    .nx-bg-dark { background: var(--nx-dark); }
+    .nx-bg-light { background: var(--nx-light); }
+
+    .nx-button {
+        background: var(--nx-blue);
+        transition: .3s ease;
+    }
+
+    .nx-button:hover {
+        background: var(--nx-orange);
+        transform: translateY(-3px);
+    }
+
+    .nx-image-card {
+        min-height: 420px;
+        background:
+            linear-gradient(0deg, rgba(35,50,65,.92), rgba(35,50,65,.15)),
+            url('https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1400&q=85');
+        background-size: cover;
+        background-position: center;
+        transition: background-size .4s ease;
+    }
+
+    .nx-image-card:hover {
+        background-position: center;
+    }
+
+    .nx-capability {
+        transition: .3s ease;
+    }
+
+    .nx-capability:hover {
+        transform: translateY(-5px);
+        border-color: var(--nx-blue);
+        box-shadow: 0 15px 35px rgba(44,62,80,.09);
+    }
+
+    .nx-step-number {
+        background: var(--nx-dark);
+        color: white;
+    }
+
+    .nx-step {
+        border-left: 3px solid var(--nx-blue);
+    }
+
+    .nx-tag {
+        background: #E1F2F8;
+        color: #187DA6;
+    }
+
+    .nx-orange-tag {
+        background: #FFF0EA;
+        color: #D96F4E;
+    }
+
+    :target {
+        scroll-margin-top: 110px;
+    }
+</style>
+
+<!-- HERO SECTION -->
+<section class="nx-hero text-white">
+
+    <div class="container mx-auto px-6 py-20 lg:py-28">
+
+        <nav class="flex mb-10 text-sm font-medium" aria-label="Breadcrumb">
+            <a href="{% url 'portfolio' %}"
+               class="text-slate-300 hover:text-white transition">
+                Portfolio
+            </a>
+
+            <i class="fas fa-chevron-right mx-3 text-xs text-orange-300"></i>
+
+            <span class="text-white font-bold">
+                {{ project.title }}
+            </span>
         </nav>
 
         <div class="grid lg:grid-cols-2 gap-16 items-center">
+
+            <!-- PROJECT INFORMATION -->
             <div>
-                <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-{{ project.color }}-100 text-{{ project.color }}-700 text-xs font-black uppercase tracking-widest mb-6">
-                    <i class="bi {{ project.icon }}"></i>
+
+                <div class="inline-flex items-center space-x-3 px-4 py-2 rounded-full bg-white/10 border border-white/20 text-xs font-bold uppercase tracking-widest mb-7">
+
+                    <i class="bi {{ project.icon }} text-orange-400"></i>
+
                     <span>{{ project.category }}</span>
+
                 </div>
-                
-                <h1 class="text-4xl md:text-5xl font-black text-slate-900 leading-tight mb-6">
+
+                <h1 class="text-4xl md:text-6xl font-black leading-tight mb-7">
                     {{ project.title }}
+                    <span class="nx-orange">.</span>
                 </h1>
-                
-                <p class="text-lg text-slate-600 leading-relaxed mb-8">
+
+                <p class="text-lg md:text-xl text-slate-200 leading-relaxed mb-9 max-w-xl">
                     {{ project.description }}
                 </p>
 
-                <div class="grid sm:grid-cols-2 gap-6 mb-10">
-                    <div>
-                        <h5 class="text-slate-900 font-bold mb-4 flex items-center">
-                            <span class="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center mr-3">
-                                <i class="fas fa-layer-group text-sm"></i>
-                            </span>
-                            Core Capabilities
-                        </h5>
-                        <ul class="space-y-3">
-                            {% for item in project.details %}
-                            <li class="flex items-start text-sm text-slate-600 font-medium">
-                                <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
-                                {{ item }}
-                            </li>
-                            {% endfor %}
-                        </ul>
-                    </div>
-                    <div>
-                        <h5 class="text-slate-900 font-bold mb-4 flex items-center">
-                            <span class="w-8 h-8 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center mr-3">
-                                <i class="fas fa-microchip text-sm"></i>
-                            </span>
-                            Tech Stack
-                        </h5>
-                        <div class="flex flex-wrap gap-2">
-                            <span class="px-3 py-1 bg-white border border-slate-200 rounded text-[11px] font-bold text-slate-500 uppercase">Django</span>
-                            <span class="px-3 py-1 bg-white border border-slate-200 rounded text-[11px] font-bold text-slate-500 uppercase">PostgreSQL</span>
-                            <span class="px-3 py-1 bg-white border border-slate-200 rounded text-[11px] font-bold text-slate-500 uppercase">Tailwind CSS</span>
-                            <span class="px-3 py-1 bg-white border border-slate-200 rounded text-[11px] font-bold text-slate-500 uppercase">REST API</span>
-                        </div>
-                    </div>
+                <div class="flex flex-wrap gap-4">
+
+                    <a href="{% url 'contact' %}"
+                       class="nx-button inline-flex items-center justify-center px-8 py-4 text-white font-bold rounded-lg shadow-xl">
+
+                        Request a Quote
+
+                        <i class="fas fa-arrow-right ml-3"></i>
+
+                    </a>
+
+                    <a href="{% url 'portfolio' %}"
+                       class="inline-flex items-center justify-center px-8 py-4 border border-white/40 text-white font-bold rounded-lg hover:bg-white hover:text-slate-900 transition">
+
+                        <i class="fas fa-arrow-left mr-3"></i>
+
+                        Back to Portfolio
+
+                    </a>
+
                 </div>
 
-                <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4">
-                    <a href="{% url 'contact' %}" class="inline-flex items-center justify-center px-8 py-4 bg-blue-600 text-white font-bold rounded-xl hover:bg-slate-900 transition shadow-lg shadow-blue-200">
-                        Request Quote
-                    </a>
-                    <a href="{% url 'portfolio' %}" class="inline-flex items-center justify-center px-8 py-4 bg-white text-slate-900 border border-slate-200 font-bold rounded-xl hover:bg-slate-50 transition">
-                        Back to Portfolio
-                    </a>
+                <div class="flex flex-wrap gap-8 mt-12 pt-8 border-t border-white/20">
+
+                    <div>
+                        <i class="fas fa-shield-alt nx-orange text-xl mb-2"></i>
+                        <p class="text-xs font-semibold text-slate-300">Secure Solutions</p>
+                    </div>
+
+                    <div>
+                        <i class="fas fa-rocket nx-orange text-xl mb-2"></i>
+                        <p class="text-xs font-semibold text-slate-300">Modern Technology</p>
+                    </div>
+
+                    <div>
+                        <i class="fas fa-layer-group nx-orange text-xl mb-2"></i>
+                        <p class="text-xs font-semibold text-slate-300">Scalable Systems</p>
+                    </div>
+
                 </div>
+
             </div>
 
+            <!-- AUTOMATIC WEB IMAGE BACKGROUND -->
             <div class="relative">
-                <div class="absolute -top-10 -right-10 w-64 h-64 bg-blue-200 rounded-full blur-3xl opacity-20"></div>
-                <div class="absolute -bottom-10 -left-10 w-64 h-64 bg-indigo-200 rounded-full blur-3xl opacity-20"></div>
-                
-                <div class="relative bg-white p-2 rounded-[2rem] shadow-2xl border border-slate-100 overflow-hidden">
-                    <div class="bg-slate-100 rounded-[1.5rem] aspect-video flex flex-col items-center justify-center p-12 text-center">
-                        <div class="w-20 h-20 bg-white rounded-2xl shadow-sm flex items-center justify-center mb-6">
-                            <i class="bi {{ project.icon }} text-4xl text-{{ project.color }}-500"></i>
+
+                <div class="absolute -top-8 -right-8 w-40 h-40 rounded-full bg-orange-400/20 blur-3xl"></div>
+
+                <div class="relative nx-image-card rounded-3xl overflow-hidden shadow-2xl border border-white/20 flex items-end p-8">
+
+                    <div class="relative z-10">
+
+                        <span class="inline-block px-4 py-2 rounded-full bg-orange-400 text-white text-xs font-black uppercase tracking-widest mb-5">
+                            NexaTech Solutions
+                        </span>
+
+                        <h3 class="text-3xl font-black text-white mb-3">
+                            Innovation Meets Technology
+                        </h3>
+
+                        <p class="text-slate-200 leading-relaxed max-w-md">
+                            Building reliable digital solutions through modern software engineering, ICT infrastructure and innovative technology.
+                        </p>
+
+                        <div class="flex items-center mt-7 space-x-3">
+
+                            <span class="w-10 h-1 bg-orange-400 rounded-full"></span>
+
+                            <span class="text-xs uppercase tracking-widest font-bold text-white">
+                                Technology for the Future
+                            </span>
+
                         </div>
-                        <h4 class="text-xl font-bold text-slate-900 mb-2">Project Interface</h4>
-                        <p class="text-slate-500 text-sm max-w-xs mx-auto leading-relaxed">
-                            Visual documentation and interface snapshots are available upon request for security compliance.
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- PROJECT CAPABILITIES -->
+<section class="nx-bg-light py-20">
+
+    <div class="container mx-auto px-6">
+
+        <div class="text-center max-w-2xl mx-auto mb-14">
+
+            <span class="nx-orange font-black uppercase tracking-widest text-xs">
+                What We Deliver
+            </span>
+
+            <h2 class="text-3xl md:text-4xl font-black mt-3" style="color:var(--nx-dark)">
+                Project Capabilities
+            </h2>
+
+            <p class="text-slate-500 mt-4 leading-relaxed">
+                Explore the key features and technical capabilities that make this solution effective and reliable.
+            </p>
+
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-12">
+
+            <!-- CORE CAPABILITIES -->
+            <div class="bg-white p-8 md:p-10 rounded-2xl border border-slate-200 shadow-sm">
+
+                <div class="flex items-center mb-8">
+
+                    <div class="w-14 h-14 rounded-xl nx-bg-blue text-white flex items-center justify-center text-xl mr-4">
+                        <i class="fas fa-layer-group"></i>
+                    </div>
+
+                    <div>
+                        <h3 class="text-xl font-black" style="color:var(--nx-dark)">
+                            Core Capabilities
+                        </h3>
+
+                        <p class="text-sm text-slate-500">
+                            Key project functionalities
                         </p>
                     </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
 
-<div class="container mx-auto px-6 py-20">
-    <div class="max-w-3xl">
-        <h2 class="text-3xl font-black text-slate-900 mb-8">Service Methodology</h2>
-        <div class="space-y-12">
-            <div class="flex">
-                <div class="flex-shrink-0 mr-6">
-                    <div class="w-12 h-12 rounded-full bg-slate-900 text-white flex items-center justify-center font-black">01</div>
                 </div>
-                <div>
-                    <h4 class="text-lg font-bold text-slate-900 mb-2">Discovery & Requirement Analysis</h4>
-                    <p class="text-slate-600 leading-relaxed">We begin with a deep dive into your business logic to ensure the {{ project.title }} architecture supports your specific KPIs.</p>
-                </div>
+
+                <ul class="space-y-5">
+
+                    {% for item in project.details %}
+
+                    <li class="flex items-start text-sm text-slate-600 font-medium">
+
+                        <i class="fas fa-check-circle nx-blue mt-1 mr-4"></i>
+
+                        <span>{{ item }}</span>
+
+                    </li>
+
+                    {% empty %}
+
+                    <li class="text-slate-500 text-sm">
+                        Project capabilities will be updated soon.
+                    </li>
+
+                    {% endfor %}
+
+                </ul>
+
             </div>
-            <div class="flex">
-                <div class="flex-shrink-0 mr-6">
-                    <div class="w-12 h-12 rounded-full bg-slate-900 text-white flex items-center justify-center font-black">02</div>
+
+
+            <!-- TECHNOLOGY STACK -->
+            <div class="bg-white p-8 md:p-10 rounded-2xl border border-slate-200 shadow-sm">
+
+                <div class="flex items-center mb-8">
+
+                    <div class="w-14 h-14 rounded-xl nx-orange-tag flex items-center justify-center text-xl mr-4">
+                        <i class="fas fa-microchip nx-orange"></i>
+                    </div>
+
+                    <div>
+                        <h3 class="text-xl font-black" style="color:var(--nx-dark)">
+                            Technology Stack
+                        </h3>
+
+                        <p class="text-sm text-slate-500">
+                            Technologies used in development
+                        </p>
+                    </div>
+
                 </div>
-                <div>
-                    <h4 class="text-lg font-bold text-slate-900 mb-2">Deployment & Optimization</h4>
-                    <p class="text-slate-600 leading-relaxed">Continuous integration and testing phases ensure that the final {{ project.category }} service is robust, secure, and scalable.</p>
+
+                <div class="flex flex-wrap gap-3">
+
+                    <span class="nx-tag px-4 py-3 rounded-lg text-xs font-black uppercase">
+                        Django
+                    </span>
+
+                    <span class="nx-tag px-4 py-3 rounded-lg text-xs font-black uppercase">
+                        PostgreSQL
+                    </span>
+
+                    <span class="nx-tag px-4 py-3 rounded-lg text-xs font-black uppercase">
+                        Tailwind CSS
+                    </span>
+
+                    <span class="nx-tag px-4 py-3 rounded-lg text-xs font-black uppercase">
+                        REST API
+                    </span>
+
+                    <span class="nx-orange-tag px-4 py-3 rounded-lg text-xs font-black uppercase">
+                        Python
+                    </span>
+
+                    <span class="nx-orange-tag px-4 py-3 rounded-lg text-xs font-black uppercase">
+                        JavaScript
+                    </span>
+
                 </div>
+
+                <div class="mt-9 p-5 rounded-xl" style="background:var(--nx-light)">
+
+                    <div class="flex items-center mb-3">
+
+                        <i class="fas fa-lightbulb nx-orange mr-3 text-xl"></i>
+
+                        <h4 class="font-bold" style="color:var(--nx-dark)">
+                            Our Technology Approach
+                        </h4>
+
+                    </div>
+
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        We combine modern development tools and reliable technologies to build secure, maintainable and scalable digital solutions.
+                    </p>
+
+                </div>
+
             </div>
+
         </div>
+
     </div>
-</div>
+
+</section>
+
+
+<!-- SERVICE METHODOLOGY -->
+<section class="bg-white py-24">
+
+    <div class="container mx-auto px-6">
+
+        <div class="grid lg:grid-cols-2 gap-16 items-start">
+
+            <div>
+
+                <span class="nx-orange font-black text-xs uppercase tracking-widest">
+                    How We Work
+                </span>
+
+                <h2 class="text-3xl md:text-4xl font-black mt-4 mb-6"
+                    style="color:var(--nx-dark)">
+
+                    Our Service Methodology
+
+                </h2>
+
+                <p class="text-slate-500 leading-relaxed mb-8">
+
+                    At NexaTech Solutions Ltd, we follow a structured approach to ensure every project meets its objectives, performs efficiently and delivers real value.
+
+                </p>
+
+                <a href="{% url 'contact' %}"
+                   class="inline-flex items-center nx-button text-white px-7 py-4 rounded-lg font-bold">
+
+                    Discuss Your Project
+
+                    <i class="fas fa-arrow-right ml-3"></i>
+
+                </a>
+
+            </div>
+
+
+            <div class="space-y-10">
+
+                <!-- STEP ONE -->
+                <div class="nx-step pl-7 relative">
+
+                    <div class="flex items-center mb-4">
+
+                        <div class="w-12 h-12 rounded-full nx-step-number flex items-center justify-center font-black mr-4">
+                            01
+                        </div>
+
+                        <h3 class="text-xl font-black" style="color:var(--nx-dark)">
+                            Discovery & Requirement Analysis
+                        </h3>
+
+                    </div>
+
+                    <p class="text-slate-600 leading-relaxed pl-16">
+
+                        We begin by understanding your objectives, business requirements and challenges to establish the right project structure and technical direction.
+
+                    </p>
+
+                </div>
+
+
+                <!-- STEP TWO -->
+                <div class="nx-step pl-7 relative">
+
+                    <div class="flex items-center mb-4">
+
+                        <div class="w-12 h-12 rounded-full nx-bg-blue text-white flex items-center justify-center font-black mr-4">
+                            02
+                        </div>
+
+                        <h3 class="text-xl font-black" style="color:var(--nx-dark)">
+                            Design & Development
+                        </h3>
+
+                    </div>
+
+                    <p class="text-slate-600 leading-relaxed pl-16">
+
+                        We transform requirements into functional digital solutions using modern technologies, professional design principles and secure development practices.
+
+                    </p>
+
+                </div>
+
+
+                <!-- STEP THREE -->
+                <div class="nx-step pl-7 relative">
+
+                    <div class="flex items-center mb-4">
+
+                        <div class="w-12 h-12 rounded-full flex items-center justify-center font-black mr-4"
+                             style="background:#FFF0EA;color:#F58B68">
+                            03
+                        </div>
+
+                        <h3 class="text-xl font-black" style="color:var(--nx-dark)">
+                            Testing & Quality Assurance
+                        </h3>
+
+                    </div>
+
+                    <p class="text-slate-600 leading-relaxed pl-16">
+
+                        Every solution undergoes testing to identify errors, improve performance and ensure that essential requirements are satisfied.
+
+                    </p>
+
+                </div>
+
+
+                <!-- STEP FOUR -->
+                <div class="nx-step pl-7 relative">
+
+                    <div class="flex items-center mb-4">
+
+                        <div class="w-12 h-12 rounded-full nx-step-number flex items-center justify-center font-black mr-4">
+                            04
+                        </div>
+
+                        <h3 class="text-xl font-black" style="color:var(--nx-dark)">
+                            Deployment & Optimization
+                        </h3>
+
+                    </div>
+
+                    <p class="text-slate-600 leading-relaxed pl-16">
+
+                        We deploy the completed solution and provide optimization and technical support to maintain reliability and scalability.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CALL TO ACTION -->
+<section class="nx-bg-dark py-20 relative overflow-hidden">
+
+    <div class="absolute -right-20 -top-20 w-80 h-80 rounded-full bg-blue-500/10 blur-3xl"></div>
+
+    <div class="container mx-auto px-6 text-center relative z-10">
+
+        <span class="nx-orange font-black text-xs uppercase tracking-widest">
+            Let's Build Something Great
+        </span>
+
+        <h2 class="text-3xl md:text-5xl font-black text-white mt-5 mb-6">
+            Have a Project in Mind?
+        </h2>
+
+        <p class="text-slate-300 max-w-2xl mx-auto leading-relaxed mb-9">
+            Partner with NexaTech Solutions Ltd for professional ICT services, software development, database solutions and technology training.
+        </p>
+
+        <div class="flex flex-col sm:flex-row justify-center gap-4">
+
+            <a href="{% url 'contact' %}"
+               class="nx-button px-9 py-4 rounded-lg text-white font-bold">
+
+                Contact Our Team
+
+                <i class="fas fa-arrow-right ml-2"></i>
+
+            </a>
+
+            <a href="{% url 'portfolio' %}"
+               class="border border-white/30 px-9 py-4 rounded-lg text-white font-bold hover:bg-white hover:text-slate-900 transition">
+
+                Explore More Projects
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
 {% endblock %}
