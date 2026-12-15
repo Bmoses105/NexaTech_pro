@@ -1,0 +1,133 @@
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block content %}
+<section class="min-h-screen bg-slate-50 py-12 md:py-20">
+    <div class="container mx-auto px-4">
+        
+        <div class="max-w-4xl mx-auto mb-12">
+            <div class="flex items-center justify-center">
+                <div class="flex flex-col items-center">
+                    <span class="w-10 h-10 flex items-center justify-center rounded-full bg-blue-600 text-white shadow-lg shadow-blue-200 font-bold">1</span>
+                    <span class="mt-2 text-[10px] font-black uppercase tracking-tighter text-blue-600">Details</span>
+                </div>
+                <div class="w-16 md:w-24 h-1 bg-blue-600 mx-2 -mt-6"></div>
+                <div class="flex flex-col items-center opacity-40">
+                    <span class="w-10 h-10 flex items-center justify-center rounded-full border-2 border-slate-300 bg-white text-slate-400 font-bold">2</span>
+                    <span class="mt-2 text-[10px] font-black uppercase tracking-tighter text-slate-400">Payment</span>
+                </div>
+                <div class="w-16 md:w-24 h-1 bg-slate-200 mx-2 -mt-6"></div>
+                <div class="flex flex-col items-center opacity-40">
+                    <span class="w-10 h-10 flex items-center justify-center rounded-full border-2 border-slate-300 bg-white text-slate-400 font-bold">3</span>
+                    <span class="mt-2 text-[10px] font-black uppercase tracking-tighter text-slate-400">Success</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-3 gap-10">
+            
+            <div class="lg:col-span-2 bg-white rounded-[2.5rem] shadow-2xl shadow-slate-200/50 p-8 md:p-14 border border-slate-100">
+                <header class="mb-10">
+                    <span class="text-blue-600 text-xs font-black uppercase tracking-[0.2em] mb-2 block">Academy Enrollment</span>
+                    <h2 class="text-4xl font-black text-slate-900 tracking-tighter">Student Profile</h2>
+                    <div class="h-1.5 w-16 bg-blue-600 mt-4 rounded-full"></div>
+                </header>
+
+                <form method="POST" class="space-y-8">
+                    {% csrf_token %}
+                    
+                    <div class="space-y-6">
+                        <div class="relative group">
+                            <label class="text-[10px] font-black uppercase tracking-widest text-slate-400 group-focus-within:text-blue-600 transition mb-2 block">Legal Full Name</label>
+                            <div class="relative">
+                                <i class="far fa-user absolute left-5 top-1/2 -translate-y-1/2 text-slate-300 group-focus-within:text-blue-600 transition"></i>
+                                <input type="text" name="name" placeholder="Enter your full name" required 
+                                    class="w-full pl-14 pr-6 py-5 bg-slate-50 border border-slate-100 rounded-2xl focus:bg-white focus:ring-4 focus:ring-blue-500/5 focus:border-blue-600 outline-none transition-all text-slate-900 font-bold">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="relative group">
+                                <label class="text-[10px] font-black uppercase tracking-widest text-slate-400 group-focus-within:text-blue-600 transition mb-2 block">Email Address</label>
+                                <div class="relative">
+                                    <i class="far fa-envelope absolute left-5 top-1/2 -translate-y-1/2 text-slate-300 group-focus-within:text-blue-600 transition"></i>
+                                    <input type="email" name="email" placeholder="name@company.com" required 
+                                        class="w-full pl-14 pr-6 py-5 bg-slate-50 border border-slate-100 rounded-2xl focus:bg-white focus:ring-4 focus:ring-blue-500/5 focus:border-blue-600 outline-none transition-all text-slate-900 font-bold">
+                                </div>
+                            </div>
+                            <div class="relative group">
+                                <label class="text-[10px] font-black uppercase tracking-widest text-slate-400 group-focus-within:text-blue-600 transition mb-2 block">Phone Number</label>
+                                <div class="relative">
+                                    <i class="fas fa-phone-alt absolute left-5 top-1/2 -translate-y-1/2 text-slate-300 group-focus-within:text-blue-600 transition"></i>
+                                    <input type="tel" name="phone" placeholder="+234 ..." required 
+                                        class="w-full pl-14 pr-6 py-5 bg-slate-50 border border-slate-100 rounded-2xl focus:bg-white focus:ring-4 focus:ring-blue-500/5 focus:border-blue-600 outline-none transition-all text-slate-900 font-bold">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="p-6 bg-blue-50 rounded-3xl border border-blue-100 flex items-start animate-pulse">
+                        <i class="fas fa-shield-check text-blue-600 mt-1 mr-4 text-xl"></i>
+                        <p class="text-[11px] text-blue-700 font-bold leading-relaxed">
+                            SECURE ENROLLMENT: Your data is encrypted using 256-bit SSL. Upon clicking below, you will be redirected to our secure payment gateway to finalize your seat.
+                        </p>
+                    </div>
+
+                    <button type="submit" class="group w-full bg-slate-900 text-white py-6 rounded-2xl font-black uppercase tracking-widest text-xs hover:bg-blue-600 transition-all shadow-2xl shadow-slate-200 active:scale-[0.98] flex items-center justify-center">
+                        Secure My Slot <i class="fas fa-arrow-right ml-3 text-[10px] group-hover:translate-x-2 transition"></i>
+                    </button>
+                </form>
+            </div>
+
+            <div class="lg:col-span-1 space-y-6">
+                <div class="sticky top-10">
+                    <div class="bg-white rounded-[2.5rem] p-8 shadow-2xl shadow-slate-200/50 border border-slate-50">
+                        <h3 class="text-xs font-black uppercase tracking-widest text-slate-400 mb-6">Course Summary</h3>
+                        
+                        <div class="bg-slate-900 rounded-3xl p-6 text-white mb-8 relative overflow-hidden">
+                            <div class="absolute -right-4 -bottom-4 w-20 h-20 bg-blue-600/20 rounded-full blur-2xl"></div>
+                            
+                            <div class="flex items-center relative z-10">
+                                <div class="w-12 h-12 bg-blue-600 rounded-xl flex items-center justify-center text-xl shadow-lg">
+                                    <i class="fas fa-code"></i>
+                                </div>
+                                <div class="ml-4">
+                                    <h4 class="font-black text-sm leading-tight">{{ course.title }}</h4>
+                                    <span class="text-[10px] font-bold text-blue-400 uppercase tracking-widest">{{ course.duration }}</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="space-y-4 pt-4">
+                            <div class="flex justify-between items-center text-sm">
+                                <span class="text-slate-400 font-bold">Standard Tuition</span>
+                                <span class="font-black text-slate-900">₦{{ course.price }}</span>
+                            </div>
+                            <div class="flex justify-between items-center text-sm">
+                                <span class="text-slate-400 font-bold">Platform Fee</span>
+                                <span class="font-black text-emerald-500 uppercase text-[10px]">Free</span>
+                            </div>
+                            <div class="pt-6 border-t border-slate-100 mt-6 flex justify-between items-end">
+                                <div>
+                                    <span class="block text-[10px] font-black uppercase text-blue-600">Total Payable</span>
+                                    <span class="text-3xl font-black text-slate-900 tracking-tighter">₦{{ course.price }}</span>
+                                </div>
+                                <i class="fas fa-credit-card text-slate-100 text-3xl"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-6 bg-blue-600 rounded-3xl p-8 text-white shadow-xl shadow-blue-100">
+                        <p class="text-[10px] font-black uppercase tracking-widest opacity-60 mb-2">Support</p>
+                        <p class="text-sm font-bold leading-relaxed mb-6">Need help with registration or payment options?</p>
+                        <a href="mailto:support@nexatech.com" class="bg-white/10 hover:bg-white/20 transition-all block text-center py-3 rounded-xl font-black text-[10px] uppercase tracking-widest">
+                            Chat with Admissions
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+{% endblock %}

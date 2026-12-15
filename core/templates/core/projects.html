@@ -1,0 +1,128 @@
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block content %}
+<section class="min-h-screen bg-slate-50 py-16 md:py-24">
+    <div class="container mx-auto px-6">
+        <div class="text-center mb-20">
+            <h2 class="text-4xl md:text-5xl font-black text-slate-900 tracking-tighter mb-4">
+                Professional <span class="text-blue-600">Projects</span>
+            </h2>
+            <p class="text-slate-500 mx-auto max-w-2xl font-medium">
+                Real-world projects showcasing my experience in web development, ICT services, and graphic design.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+
+            <div id="ict-services" class="scroll-mt-24">
+                <div class="project-card h-100 bg-white shadow-2xl shadow-slate-200/50 border-0 rounded-[2rem] overflow-hidden position-relative p-8 border border-slate-100 transition-all duration-300">
+                    <div class="d-flex justify-content-between align-items-start mb-4">
+                        <div class="icon-box-project bg-warning-subtle text-warning">
+                            <i class="bi bi-file-earmark-text fs-3"></i>
+                        </div>
+                        <span class="badge rounded-pill bg-warning-subtle text-warning px-3 py-2 text-[10px] font-black uppercase tracking-widest">ICT Service</span>
+                    </div>
+                    <h4 class="font-black text-slate-900 mb-3 tracking-tight">Online Registration & Form Processing</h4>
+                    <p class="text-slate-500 text-sm leading-relaxed mb-6">
+                        Handled various online registrations including school admissions, job applications and exam forms. Ensured accurate data entry and timely submission.
+                    </p>
+                    <div class="flex flex-wrap gap-2 mb-8">
+                        <span class="badge border text-slate-400 font-bold uppercase text-[9px] px-3 py-2 rounded-lg bg-slate-50">Form Handling</span>
+                        <span class="badge border text-slate-400 font-bold uppercase text-[9px] px-3 py-2 rounded-lg bg-slate-50">Data Entry</span>
+                    </div>
+                    <a href="{% url 'project_detail' 'registration' %}" class="inline-block bg-slate-900 text-white text-[10px] font-black uppercase tracking-widest px-8 py-3 rounded-xl hover:bg-blue-600 transition stretched-link">View Details</a>
+                </div>
+            </div>
+
+            <div id="web-development" class="scroll-mt-24">
+                <div class="project-card h-100 bg-white shadow-2xl shadow-slate-200/50 border-0 rounded-[2rem] overflow-hidden position-relative p-8 border border-slate-100 transition-all duration-300">
+                    <div class="d-flex justify-content-between align-items-start mb-4">
+                        <div class="icon-box-project bg-primary-subtle text-primary">
+                            <i class="bi bi-code-slash fs-3"></i>
+                        </div>
+                        <span class="badge rounded-pill bg-primary-subtle text-primary px-3 py-2 text-[10px] font-black uppercase tracking-widest">Web Development</span>
+                    </div>
+                    <h4 class="font-black text-slate-900 mb-3 tracking-tight">Full Website Development</h4>
+                    <p class="text-slate-500 text-sm leading-relaxed mb-6">
+                        Designed and developed blogs, business websites, portfolio sites and web applications focusing on clean design and performance.
+                    </p>
+                    <div class="flex flex-wrap gap-2 mb-8">
+                        <span class="badge border text-slate-400 font-bold uppercase text-[9px] px-3 py-2 rounded-lg bg-slate-50">Django</span>
+                        <span class="badge border text-slate-400 font-bold uppercase text-[9px] px-3 py-2 rounded-lg bg-slate-50">Tailwind CSS</span>
+                    </div>
+                    <a href="{% url 'project_detail' 'web-dev' %}" class="inline-block bg-slate-900 text-white text-[10px] font-black uppercase tracking-widest px-8 py-3 rounded-xl hover:bg-blue-600 transition stretched-link">View Projects</a>
+                </div>
+            </div>
+
+            <div id="database-management" class="scroll-mt-24">
+                <div class="project-card h-100 bg-white shadow-2xl shadow-slate-200/50 border-0 rounded-[2rem] overflow-hidden position-relative p-8 border border-slate-100 transition-all duration-300">
+                    <div class="d-flex justify-content-between align-items-start mb-4">
+                        <div class="icon-box-project bg-info-subtle text-info">
+                            <i class="bi bi-database-fill fs-3"></i>
+                        </div>
+                        <span class="badge rounded-pill bg-info-subtle text-info px-3 py-2 text-[10px] font-black uppercase tracking-widest">Database</span>
+                    </div>
+                    <h4 class="font-black text-slate-900 mb-3 tracking-tight">Database Management System</h4>
+                    <p class="text-slate-500 text-sm leading-relaxed mb-6">
+                        Designed and managed relational databases for real-world applications such as online registration systems and data storage solutions.
+                    </p>
+                    <div class="flex flex-wrap gap-2 mb-8">
+                        <span class="badge border text-slate-400 font-bold uppercase text-[9px] px-3 py-2 rounded-lg bg-slate-50">MySQL</span>
+                        <span class="badge border text-slate-400 font-bold uppercase text-[9px] px-3 py-2 rounded-lg bg-slate-50">MS Access</span>
+                    </div>
+                    <a href="{% url 'project_detail' 'database' %}" class="inline-block bg-slate-900 text-white text-[10px] font-black uppercase tracking-widest px-8 py-3 rounded-xl hover:bg-blue-600 transition stretched-link">View Work</a>
+                </div>
+            </div>
+
+            <div id="graphic-design" class="scroll-mt-24">
+                <div class="project-card h-100 bg-white shadow-2xl shadow-slate-200/50 border-0 rounded-[2rem] overflow-hidden position-relative p-8 border border-slate-100 transition-all duration-300">
+                    <div class="d-flex justify-content-between align-items-start mb-4">
+                        <div class="icon-box-project bg-danger-subtle text-danger">
+                            <i class="bi bi-image fs-3"></i>
+                        </div>
+                        <span class="badge rounded-pill bg-danger-subtle text-danger px-3 py-2 text-[10px] font-black uppercase tracking-widest">Design</span>
+                    </div>
+                    <h4 class="font-black text-slate-900 mb-3 tracking-tight">Graphic Design Projects</h4>
+                    <p class="text-slate-500 text-sm leading-relaxed mb-6">
+                        Created logos, flyers, banners and social media graphics using CorelDRAW and Canva for businesses and personal brands.
+                    </p>
+                    <div class="flex flex-wrap gap-2 mb-8">
+                        <span class="badge border text-slate-400 font-bold uppercase text-[9px] px-3 py-2 rounded-lg bg-slate-50">Logos</span>
+                        <span class="badge border text-slate-400 font-bold uppercase text-[9px] px-3 py-2 rounded-lg bg-slate-50">Flyers</span>
+                    </div>
+                    <a href="{% url 'project_detail' 'design' %}" class="inline-block bg-slate-900 text-white text-[10px] font-black uppercase tracking-widest px-8 py-3 rounded-xl hover:bg-blue-600 transition stretched-link">View Designs</a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<style>
+    /* Smooth Scrolling for the whole page */
+    html {
+        scroll-behavior: smooth;
+    }
+
+    .project-card:hover {
+        transform: translateY(-10px);
+        border-color: #3b82f6 !important;
+        box-shadow: 0 25px 50px -12px rgba(59, 130, 246, 0.2) !important;
+    }
+
+    .icon-box-project {
+        width: 54px;
+        height: 54px;
+        border-radius: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .scroll-mt-24 {
+        /* Prevents the card from sticking to the very top of the screen */
+        scroll-margin-top: 100px; 
+    }
+</style>
+{% endblock %}

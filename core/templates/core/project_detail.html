@@ -1,0 +1,118 @@
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="bg-slate-50 border-b border-slate-200">
+    <div class="container mx-auto px-6 py-12">
+        <nav class="flex mb-8 text-sm font-medium" aria-label="Breadcrumb">
+            <ol class="flex items-center space-x-2">
+                <li><a href="{% url 'portfolio' %}" class="text-slate-500 hover:text-blue-600 transition">Portfolio</a></li>
+                <li class="text-slate-400"><i class="fas fa-chevron-right text-[10px]"></i></li>
+                <li class="text-blue-600 font-bold">{{ project.title }}</li>
+            </ol>
+        </nav>
+
+        <div class="grid lg:grid-cols-2 gap-16 items-center">
+            <div>
+                <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-{{ project.color }}-100 text-{{ project.color }}-700 text-xs font-black uppercase tracking-widest mb-6">
+                    <i class="bi {{ project.icon }}"></i>
+                    <span>{{ project.category }}</span>
+                </div>
+                
+                <h1 class="text-4xl md:text-5xl font-black text-slate-900 leading-tight mb-6">
+                    {{ project.title }}
+                </h1>
+                
+                <p class="text-lg text-slate-600 leading-relaxed mb-8">
+                    {{ project.description }}
+                </p>
+
+                <div class="grid sm:grid-cols-2 gap-6 mb-10">
+                    <div>
+                        <h5 class="text-slate-900 font-bold mb-4 flex items-center">
+                            <span class="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center mr-3">
+                                <i class="fas fa-layer-group text-sm"></i>
+                            </span>
+                            Core Capabilities
+                        </h5>
+                        <ul class="space-y-3">
+                            {% for item in project.details %}
+                            <li class="flex items-start text-sm text-slate-600 font-medium">
+                                <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                                {{ item }}
+                            </li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                    <div>
+                        <h5 class="text-slate-900 font-bold mb-4 flex items-center">
+                            <span class="w-8 h-8 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center mr-3">
+                                <i class="fas fa-microchip text-sm"></i>
+                            </span>
+                            Tech Stack
+                        </h5>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 bg-white border border-slate-200 rounded text-[11px] font-bold text-slate-500 uppercase">Django</span>
+                            <span class="px-3 py-1 bg-white border border-slate-200 rounded text-[11px] font-bold text-slate-500 uppercase">PostgreSQL</span>
+                            <span class="px-3 py-1 bg-white border border-slate-200 rounded text-[11px] font-bold text-slate-500 uppercase">Tailwind CSS</span>
+                            <span class="px-3 py-1 bg-white border border-slate-200 rounded text-[11px] font-bold text-slate-500 uppercase">REST API</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4">
+                    <a href="{% url 'contact' %}" class="inline-flex items-center justify-center px-8 py-4 bg-blue-600 text-white font-bold rounded-xl hover:bg-slate-900 transition shadow-lg shadow-blue-200">
+                        Request Quote
+                    </a>
+                    <a href="{% url 'portfolio' %}" class="inline-flex items-center justify-center px-8 py-4 bg-white text-slate-900 border border-slate-200 font-bold rounded-xl hover:bg-slate-50 transition">
+                        Back to Portfolio
+                    </a>
+                </div>
+            </div>
+
+            <div class="relative">
+                <div class="absolute -top-10 -right-10 w-64 h-64 bg-blue-200 rounded-full blur-3xl opacity-20"></div>
+                <div class="absolute -bottom-10 -left-10 w-64 h-64 bg-indigo-200 rounded-full blur-3xl opacity-20"></div>
+                
+                <div class="relative bg-white p-2 rounded-[2rem] shadow-2xl border border-slate-100 overflow-hidden">
+                    <div class="bg-slate-100 rounded-[1.5rem] aspect-video flex flex-col items-center justify-center p-12 text-center">
+                        <div class="w-20 h-20 bg-white rounded-2xl shadow-sm flex items-center justify-center mb-6">
+                            <i class="bi {{ project.icon }} text-4xl text-{{ project.color }}-500"></i>
+                        </div>
+                        <h4 class="text-xl font-bold text-slate-900 mb-2">Project Interface</h4>
+                        <p class="text-slate-500 text-sm max-w-xs mx-auto leading-relaxed">
+                            Visual documentation and interface snapshots are available upon request for security compliance.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container mx-auto px-6 py-20">
+    <div class="max-w-3xl">
+        <h2 class="text-3xl font-black text-slate-900 mb-8">Service Methodology</h2>
+        <div class="space-y-12">
+            <div class="flex">
+                <div class="flex-shrink-0 mr-6">
+                    <div class="w-12 h-12 rounded-full bg-slate-900 text-white flex items-center justify-center font-black">01</div>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold text-slate-900 mb-2">Discovery & Requirement Analysis</h4>
+                    <p class="text-slate-600 leading-relaxed">We begin with a deep dive into your business logic to ensure the {{ project.title }} architecture supports your specific KPIs.</p>
+                </div>
+            </div>
+            <div class="flex">
+                <div class="flex-shrink-0 mr-6">
+                    <div class="w-12 h-12 rounded-full bg-slate-900 text-white flex items-center justify-center font-black">02</div>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold text-slate-900 mb-2">Deployment & Optimization</h4>
+                    <p class="text-slate-600 leading-relaxed">Continuous integration and testing phases ensure that the final {{ project.category }} service is robust, secure, and scalable.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

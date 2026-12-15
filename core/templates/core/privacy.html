@@ -1,0 +1,100 @@
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block content %}
+<section class="bg-slate-900 py-20 relative overflow-hidden">
+    <div class="absolute top-0 left-0 w-full h-full opacity-10">
+        <div class="absolute top-10 left-10 w-64 h-64 bg-blue-500 rounded-full blur-[100px]"></div>
+    </div>
+    
+    <div class="container mx-auto px-6 relative z-10 text-center">
+        <h1 class="text-4xl md:text-5xl font-black text-white tracking-tighter mb-4">Privacy <span class="text-blue-500">Policy.</span></h1>
+        <p class="text-slate-400 max-w-2xl mx-auto font-medium">Last Updated: April 2026. Your trust is our most valuable asset. Learn how we protect your data at NexaTech Solutions Ltd.</p>
+    </div>
+</section>
+
+<section class="py-20 bg-white">
+    <div class="container mx-auto px-6">
+        <div class="max-w-4xl mx-auto">
+            
+            <div class="mb-16">
+                <h2 class="text-2xl font-black text-slate-900 mb-6 flex items-center">
+                    <span class="w-8 h-8 bg-blue-600 text-white rounded-lg flex items-center justify-center text-sm mr-4">01</span>
+                    Introduction
+                </h2>
+                <p class="text-slate-600 leading-relaxed mb-4">
+                    NexaTech Solutions Ltd ("we," "our," or "us") operates the NexaTech ICT Academy and corporate solutions portal. We are committed to protecting your personal information and your right to privacy. This policy outlines how we collect, use, and safeguard your data when you visit our website or enroll in our training programs.
+                </p>
+            </div>
+
+            <div class="mb-16 p-8 md:p-12 bg-slate-50 rounded-[2.5rem] border border-slate-100">
+                <h2 class="text-2xl font-black text-slate-900 mb-6 flex items-center">
+                    <span class="w-8 h-8 bg-blue-600 text-white rounded-lg flex items-center justify-center text-sm mr-4">02</span>
+                    Information We Collect
+                </h2>
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div>
+                        <h4 class="font-bold text-blue-600 uppercase text-[10px] tracking-widest mb-3">Personal Data</h4>
+                        <ul class="text-sm text-slate-600 space-y-3">
+                            <li class="flex items-center"><i class="fas fa-check text-blue-500 mr-2"></i> Full name and contact details</li>
+                            <li class="flex items-center"><i class="fas fa-check text-blue-500 mr-2"></i> Billing and payment information</li>
+                            <li class="flex items-center"><i class="fas fa-check text-blue-500 mr-2"></i> Academic and enrollment history</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-blue-600 uppercase text-[10px] tracking-widest mb-3">Technical Data</h4>
+                        <ul class="text-sm text-slate-600 space-y-3">
+                            <li class="flex items-center"><i class="fas fa-check text-blue-500 mr-2"></i> IP address and browser type</li>
+                            <li class="flex items-center"><i class="fas fa-check text-blue-500 mr-2"></i> Device information</li>
+                            <li class="flex items-center"><i class="fas fa-check text-blue-500 mr-2"></i> Cookies and usage tracking</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mb-16">
+                <h2 class="text-2xl font-black text-slate-900 mb-6 flex items-center">
+                    <span class="w-8 h-8 bg-blue-600 text-white rounded-lg flex items-center justify-center text-sm mr-4">03</span>
+                    How We Use Your Data
+                </h2>
+                <p class="text-slate-600 leading-relaxed mb-6">We process your information for purposes based on legitimate business interests, the fulfillment of our contract with you, and compliance with legal obligations.</p>
+                <div class="space-y-4">
+                    <div class="flex items-start p-4 bg-white border border-slate-100 rounded-2xl shadow-sm">
+                        <i class="fas fa-user-graduate mt-1 text-blue-500 mr-4"></i>
+                        <div>
+                            <p class="font-bold text-slate-900 text-sm">Course Management</p>
+                            <p class="text-xs text-slate-500">To process your enrollment and provide access to ICT training materials.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start p-4 bg-white border border-slate-100 rounded-2xl shadow-sm">
+                        <i class="fas fa-shield-alt mt-1 text-blue-500 mr-4"></i>
+                        <div>
+                            <p class="font-bold text-slate-900 text-sm">Security & Protection</p>
+                            <p class="text-xs text-slate-500">To keep our portal safe and prevent fraudulent registration attempts.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mb-16 bg-blue-600 rounded-[2.5rem] p-8 md:p-12 text-white">
+                <h2 class="text-2xl font-black mb-6">Data Security</h2>
+                <p class="text-blue-100 leading-relaxed mb-6">
+                    We implement appropriate technical and organizational security measures designed to protect the security of any personal information we process. For our ICT Academy, we use industry-standard encryption for all payment transactions and student portals.
+                </p>
+                <div class="flex items-center text-sm font-bold">
+                    <i class="fas fa-lock mr-2"></i> End-to-End SSL Encryption Enabled
+                </div>
+            </div>
+
+            <div class="text-center py-10 border-t border-slate-100">
+                <h3 class="text-xl font-black text-slate-900 mb-4">Questions about your privacy?</h3>
+                <p class="text-slate-500 mb-8">If you have questions or comments about this policy, you may email us at:</p>
+                <a href="mailto:privacy@nexatech.com.ng" class="inline-block bg-slate-900 text-white px-10 py-4 rounded-2xl font-black uppercase tracking-widest text-xs hover:bg-blue-600 transition shadow-xl shadow-slate-200">
+                    Contact Privacy Officer
+                </a>
+            </div>
+
+        </div>
+    </div>
+</section>
+{% endblock %}

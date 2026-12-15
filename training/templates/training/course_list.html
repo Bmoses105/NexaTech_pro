@@ -1,0 +1,99 @@
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block content %}
+<section class="relative bg-slate-900 py-20 overflow-hidden">
+    <div class="absolute top-0 right-0 -mt-20 -mr-20 w-96 h-96 bg-blue-600 rounded-full blur-[120px] opacity-20"></div>
+    
+    <div class="container mx-auto px-6 relative z-10 text-center md:text-left">
+        <nav class="flex mb-4 justify-center md:justify-start text-xs font-bold uppercase tracking-widest text-blue-500">
+            <span>ICT Academy</span>
+            <span class="mx-2 text-slate-700">/</span>
+            <span class="text-slate-400">Professional Courses</span>
+        </nav>
+        <h1 class="text-4xl md:text-6xl font-black text-white tracking-tighter leading-tight">
+            Elevate Your <span class="text-blue-500">Digital Career.</span>
+        </h1>
+        <p class="mt-6 text-lg text-slate-400 max-w-2xl leading-relaxed">
+            Bridge the skill gap with industry-certified ICT training. From Software Engineering to Database Management, we build the experts of tomorrow.
+        </p>
+    </div>
+</section>
+
+<div class="container mx-auto px-6 py-20">
+    <div class="flex flex-col md:flex-row justify-between items-end mb-12">
+        <div>
+            <h2 class="text-3xl font-black text-slate-900 tracking-tight">Available Programs</h2>
+            <div class="h-1.5 w-20 bg-blue-600 mt-2 rounded-full"></div>
+        </div>
+        <p class="text-slate-500 text-sm mt-4 md:mt-0 font-medium">Showing {{ courses|length }} Premium Courses</p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
+        {% for course in courses %}
+        <div class="group flex flex-col md:flex-row bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-500 border border-slate-100">
+            
+            <div class="md:w-2/5 bg-slate-100 flex items-center justify-center relative overflow-hidden">
+                <i class="fas fa-laptop-code text-6xl text-slate-300 group-hover:text-blue-500 group-hover:scale-110 transition-all duration-500"></i>
+                <div class="absolute top-4 left-4">
+                    <span class="bg-white/90 backdrop-blur-md text-slate-900 text-[10px] font-black px-3 py-1 rounded-full uppercase tracking-tighter shadow-sm">
+                        Full-Time
+                    </span>
+                </div>
+            </div>
+
+            <div class="p-8 md:w-3/5 flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center text-blue-600 text-[10px] font-bold uppercase tracking-widest mb-2">
+                        <i class="fas fa-certificate mr-2"></i> Certified Program
+                    </div>
+                    <h2 class="text-2xl font-black text-slate-900 tracking-tight leading-snug group-hover:text-blue-600 transition">
+                        {{ course.title }}
+                    </h2>
+                    <div class="flex items-center mt-3 space-x-4">
+                        <span class="flex items-center text-slate-400 text-xs font-medium">
+                            <i class="far fa-clock mr-1.5 text-blue-500"></i> {{ course.duration }}
+                        </span>
+                        <span class="flex items-center text-slate-400 text-xs font-medium">
+                            <i class="fas fa-users mr-1.5 text-blue-500"></i> Open Enrollment
+                        </span>
+                    </div>
+                    <p class="mt-4 text-slate-500 text-sm leading-relaxed line-clamp-2">
+                        {{ course.description }}
+                    </p>
+                </div>
+
+                <div class="mt-8 pt-6 border-t border-slate-50 flex items-center justify-between">
+                    <div>
+                        <span class="block text-[10px] text-slate-400 font-bold uppercase">Tuition Fee</span>
+                        <span class="text-2xl font-black text-slate-900 tracking-tighter">₦{{ course.price }}</span>
+                    </div>
+                    <a href="{% url 'register' course.id %}" class="inline-flex items-center bg-slate-900 text-white px-6 py-3 rounded-xl font-bold text-sm hover:bg-blue-600 transition-all transform active:scale-95 shadow-lg shadow-slate-200">
+                        Enroll Now <i class="fas fa-arrow-right ml-2 text-xs opacity-50 group-hover:translate-x-1 transition"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-span-full py-20 text-center bg-white rounded-3xl border-2 border-dashed border-slate-200">
+            <i class="fas fa-folder-open text-5xl text-slate-200 mb-4"></i>
+            <h3 class="text-xl font-bold text-slate-400">No courses available at the moment.</h3>
+            <p class="text-slate-400 text-sm">Check back later or contact us for private training.</p>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<section class="container mx-auto px-6 mb-20">
+    <div class="bg-blue-600 rounded-[2rem] p-10 md:p-16 text-center text-white shadow-2xl shadow-blue-200 relative overflow-hidden">
+        <div class="relative z-10">
+            <h2 class="text-3xl md:text-4xl font-black tracking-tight mb-4">Not sure which path to choose?</h2>
+            <p class="text-blue-100 mb-8 max-w-xl mx-auto">Our career counselors are ready to help you choose the right ICT certification for your goals.</p>
+            <a href="{% url 'contact' %}" class="bg-white text-blue-600 px-8 py-4 rounded-full font-black uppercase text-xs tracking-widest hover:bg-slate-900 hover:text-white transition shadow-xl">
+                Free Consultation
+            </a>
+        </div>
+        <div class="absolute -bottom-10 -left-10 w-64 h-64 bg-blue-500 rounded-full opacity-50"></div>
+    </div>
+</section>
+{% endblock %}

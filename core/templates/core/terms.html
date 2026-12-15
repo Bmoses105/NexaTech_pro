@@ -1,0 +1,92 @@
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block content %}
+<section class="bg-slate-900 py-20 relative overflow-hidden">
+    <div class="absolute top-0 right-0 w-full h-full opacity-10">
+        <div class="absolute -bottom-20 -right-20 w-96 h-96 bg-blue-600 rounded-full blur-[120px]"></div>
+    </div>
+    
+    <div class="container mx-auto px-6 relative z-10 text-center">
+        <nav class="flex mb-4 justify-center text-[10px] font-black uppercase tracking-widest text-blue-500">
+            <span>Legal Framework</span>
+        </nav>
+        <h1 class="text-4xl md:text-5xl font-black text-white tracking-tighter mb-4">Terms of <span class="text-blue-500">Service.</span></h1>
+        <p class="text-slate-400 max-w-2xl mx-auto font-medium">Please read these terms carefully before using the NexaTech platform or enrolling in our Academy.</p>
+    </div>
+</section>
+
+<section class="py-20 bg-white">
+    <div class="container mx-auto px-6">
+        <div class="max-w-4xl mx-auto">
+            
+            <div class="mb-16 border-l-4 border-blue-600 pl-8">
+                <h2 class="text-2xl font-black text-slate-900 mb-4">Acceptance of Terms</h2>
+                <p class="text-slate-600 leading-relaxed">
+                    By accessing or using the services provided by NexaTech Solutions Ltd, you agree to be bound by these Terms of Service. If you do not agree with any part of these terms, you are prohibited from using this site and our educational services.
+                </p>
+            </div>
+
+            <div class="mb-16 bg-slate-50 rounded-[2.5rem] p-8 md:p-12 border border-slate-100 shadow-sm">
+                <h2 class="text-2xl font-black text-slate-900 mb-8 flex items-center">
+                    <i class="fas fa-graduation-cap text-blue-600 mr-4"></i> ICT Academy Terms
+                </h2>
+                
+                <div class="space-y-8">
+                    <div>
+                        <h4 class="font-bold text-slate-900 text-sm mb-2">Enrollment & Payments</h4>
+                        <p class="text-sm text-slate-600 leading-relaxed">All course fees must be paid in full before the start of the program unless a specific installment plan has been approved by the NexaTech administration. All payments are non-refundable after the first 48 hours of course access.</p>
+                    </div>
+                    
+                    <div>
+                        <h4 class="font-bold text-slate-900 text-sm mb-2">Academic Integrity</h4>
+                        <p class="text-sm text-slate-600 leading-relaxed">Students are expected to maintain professional conduct. Plagiarism in software projects, sharing of proprietary NexaTech training materials, or disruptive behavior during live sessions may lead to immediate expulsion without refund.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mb-16">
+                <h2 class="text-2xl font-black text-slate-900 mb-6">Intellectual Property</h2>
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="p-6 bg-white border border-slate-100 rounded-2xl">
+                        <i class="fas fa-code text-blue-500 mb-4 text-xl"></i>
+                        <p class="font-bold text-slate-900 text-sm mb-2">Our Content</p>
+                        <p class="text-xs text-slate-500 leading-relaxed">All software, code snippets, course curriculum, graphics, and logos are the exclusive property of NexaTech Solutions Ltd.</p>
+                    </div>
+                    <div class="p-6 bg-white border border-slate-100 rounded-2xl">
+                        <i class="fas fa-user-check text-blue-500 mb-4 text-xl"></i>
+                        <p class="font-bold text-slate-900 text-sm mb-2">User License</p>
+                        <p class="text-xs text-slate-500 leading-relaxed">We grant students a limited, non-exclusive license to use our materials for personal educational growth only.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mb-16 p-8 bg-slate-900 rounded-[2.5rem] text-white">
+                <h2 class="text-2xl font-black mb-6">Limitation of Liability</h2>
+                <p class="text-slate-400 text-sm leading-relaxed mb-6">
+                    NexaTech Solutions Ltd shall not be held liable for any damages resulting from the use or inability to use our software solutions or educational services. While we strive for 100% accuracy in our ICT training, we do not guarantee specific employment outcomes.
+                </p>
+                <div class="inline-flex items-center text-[10px] font-bold uppercase tracking-widest text-blue-400">
+                    <i class="fas fa-gavel mr-2"></i> Governed by the laws of Nigeria
+                </div>
+            </div>
+
+            <div class="mb-16">
+                <h2 class="text-2xl font-black text-slate-900 mb-6">Termination of Access</h2>
+                <p class="text-slate-600 leading-relaxed">
+                    We reserve the right to terminate or suspend access to our service immediately, without prior notice or liability, for any reason whatsoever, including without limitation if you breach the Terms.
+                </p>
+            </div>
+
+            <div class="text-center py-12 bg-blue-50 rounded-[2rem] border border-blue-100">
+                <h3 class="text-lg font-black text-slate-900 mb-2">Changes to Terms</h3>
+                <p class="text-slate-500 text-sm mb-6 max-w-sm mx-auto">We reserve the right to modify these terms at any time. Your continued use of the site signifies acceptance of new terms.</p>
+                <a href="{% url 'contact' %}" class="text-blue-600 font-bold text-sm hover:text-slate-900 transition underline underline-offset-8">
+                    Contact Legal Department
+                </a>
+            </div>
+
+        </div>
+    </div>
+</section>
+{% endblock %}
